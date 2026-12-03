@@ -1,0 +1,158 @@
+---
+title: "Technical Analysis using R: Preliminary Stage"
+subtitle: "BDA400 Assignment 2"
+author: "Dinesh Samanthipudi Chinnikrishnan"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    highlight: tango
+    theme: flatly
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.width = 9, fig.height = 5, fig.align = "center")
+```
+
+# Overview
+
+This document loads the stocks listed in `portfolio.txt`, downloads one year of
+daily prices from Yahoo Finance with **quantmod**, computes basic statistics
+(moving averages, mean, median, mode, standard deviation) and displays the
+data in several ways. All functions are defined in `technical_analysis.R`.
+
+```{r load-functions}
+source("technical_analysis.R")
+sessionInfo()$R.version$version.string
+sapply(c("quantmod", "TTR", "xts", "zoo"), function(p) as.character(packageVersion(p)))
+```
+
+# Project Configuration: `portfolio.txt`
+
+```{r portfolio}
+cat(readLines("portfolio.txt"), sep = "\n")
+read_portfolio("portfolio.txt")
+```
+
+# Import the Stock Data
+
+`load_stock_data()` reads `portfolio.txt`, calls `quantmod::getSymbols()` for
+each symbol and returns a named list of data frames. It also creates a separate
+data frame per stock (`AAPL_df`, `MSFT_df`, …).
+
+```{r import}
+stocks <- load_stock_data("portfolio.txt",
+                          from = as.Date("2025-12-01"), to = as.Date("2026-12-01"))
+names(stocks)
+ls(pattern = "_df$")
+str(AAPL_df)
+```
+
+# Display the Imported Data
+
+## First and last rows of each stock
+
+```{r display-data}
+for (df in stocks) display_stock_data(df, n = 5)
+```
+
+## Quote summary (Yahoo Finance style)
+
+```{r quote-summary}
+quotes <- display_quote_summaries(stocks)
+knitr::kable(quotes, caption = "Latest trading day summary")
+```
+
+# Basic Statistics
+
+`calculate_statistics()` works on one stock's data frame. It adds 20-day and
+50-day simple moving averages (`TTR::SMA`) and summarises the closing price.
+`calculate_portfolio_statistics()` applies it to every stock and stores the
+results in one data frame.
+
+The **mode** is computed on closing prices rounded to the nearest dollar,
+because exact prices to the cent almost never repeat.
+
+```{r statistics}
+stats <- calculate_portfolio_statistics(stocks)
+knitr::kable(stats$summary[, c("Symbol", "Trading_Days", "Mean", "Median", "Mode",
+                               "Std_Dev", "Min", "Max", "Last_Close",
+                               "SMA_20_Latest", "SMA_50_Latest")],
+             digits = 2, row.names = FALSE,
+             caption = "Statistics of the daily closing price (USD)")
+```
+
+```{r returns}
+knitr::kable(stats$summary[, c("Symbol", "Daily_Return_Mean_Pct", "Daily_Volatility_Pct")],
+             digits = 3, row.names = FALSE,
+             caption = "Average daily return and daily volatility (%)")
+```
+
+Moving-average columns added to each data frame:
+
+```{r sma-columns}
+tail(stats$data$AAPL[, c("Date", "Close", "SMA_20", "SMA_50")], 5)
+```
+
+## Verification
+
+Each statistic is recomputed independently with a different method and
+compared with the function output.
+
+```{r verification}
+check <- do.call(rbind, lapply(names(stocks), function(sym) {
+  p <- stocks[[sym]]$Close
+  n <- length(p)
+  s <- stats$summary[stats$summary$Symbol == sym, ]
+  sorted <- sort(p)
+  manual_median <- if (n %% 2 == 1) sorted[(n + 1) / 2] else mean(sorted[n / 2 + 0:1])
+  data.frame(
+    Symbol     = sym,
+    Mean_OK    = isTRUE(all.equal(s$Mean,    sum(p) / n)),
+    Median_OK  = isTRUE(all.equal(s$Median,  manual_median)),
+    SD_OK      = isTRUE(all.equal(s$Std_Dev, sqrt(sum((p - mean(p))^2) / (n - 1)))),
+    SMA20_OK   = isTRUE(all.equal(s$SMA_20_Latest, mean(tail(p, 20)))),
+    SMA50_OK   = isTRUE(all.equal(s$SMA_50_Latest, mean(tail(p, 50)))),
+    Mode_OK    = s$Mode == as.numeric(names(which.max(table(round(p)))))
+  )
+}))
+knitr::kable(check, caption = "Independent cross-check of every statistic")
+stopifnot(all(unlist(check[, -1])))
+```
+
+# Visualisations
+
+## Candlestick charts with volume and moving averages
+
+```{r candlesticks, fig.height = 6}
+for (df in stocks) plot_stock_chart(df)
+```
+
+## Closing price with 20/50-day SMA and mean
+
+```{r price-sma, fig.height = 4.5}
+for (d in stats$data) plot_price_with_sma(d)
+```
+
+## Relative performance
+
+```{r normalized}
+plot_normalized_performance(stocks)
+```
+
+## Comparison of mean, median and mode
+
+```{r stats-plot}
+plot_statistics_comparison(stats)
+```
+
+## Distribution of daily returns
+
+```{r returns-box}
+rets <- lapply(stocks, function(d) 100 * diff(d$Close) / head(d$Close, -1))
+boxplot(rets, col = "lightblue", main = "Daily returns (%)", ylab = "Return (%)")
+abline(h = 0, lty = 2, col = "grey40")
+```
