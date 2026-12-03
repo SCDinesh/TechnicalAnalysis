@@ -12,7 +12,7 @@ statistics and displays the data and charts.
 | `technical_analysis.R` | Functions for importing data, computing statistics and displaying output |
 | `A02_TechnicalAnalysis.Rmd` | R Markdown file that runs the functions and displays data, statistics and charts |
 | `A02_TechnicalAnalysis.html` | Knitted output of the R Markdown file |
-| `Samanthipudi_Chinnikrishnan_Dinesh_BDA400_A02_Report.docx` | Assignment report with step-by-step screenshots |
+| `Samanthipudi_Chinnikrishnan_Dinesh_CA_BDA400_A02.docx` | Assignment report with step-by-step screenshots |
 | `screenshots/` | Screenshots used in the report |
 | `evidence/` | Console logs from package installation and the script run |
 

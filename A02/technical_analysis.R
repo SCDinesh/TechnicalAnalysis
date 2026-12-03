@@ -236,7 +236,7 @@ plot_normalized_performance <- function(stocks) {
   norm <- lapply(stocks, function(d) data.frame(Date = d$Date, Value = 100 * d$Close / d$Close[1]))
   ylim <- range(unlist(lapply(norm, `[[`, "Value")))
   cols <- seq_along(norm) + 1
-  plot(NULL, xlim = range(do.call(c, lapply(norm, `[[`, "Date"))), ylim = ylim,
+  plot(norm[[1]]$Date, norm[[1]]$Value, type = "n", ylim = ylim,
        main = "Growth of $100 (closing prices)", xlab = "Date", ylab = "Value ($)")
   for (i in seq_along(norm)) lines(norm[[i]]$Date, norm[[i]]$Value, col = cols[i], lwd = 1.5)
   abline(h = 100, lty = 2, col = "grey50")
