@@ -1,0 +1,105 @@
+Loaded 5 stocks: AAPL, MSFT, GOOGL, AMZN, TSLA 
+  AAPL  251 rows  2025-12-01 to 2026-11-30
+  MSFT  251 rows  2025-12-01 to 2026-11-30
+  GOOGL 251 rows  2025-12-01 to 2026-11-30
+  AMZN  251 rows  2025-12-01 to 2026-11-30
+  TSLA  251 rows  2025-12-01 to 2026-11-30
+
+----- AAPL, last 5 days with indicators -----
+       Date  Close  SMA20  SMA50  EMA12 MACD MACD_Sig RSI14 StochK StochD
+ 2026-11-23 349.08 347.74 342.13 349.03 2.48     3.24 52.61   0.55   0.58
+ 2026-11-24 354.07 348.08 342.58 349.81 2.70     3.13 56.71   0.57   0.57
+ 2026-11-25 355.58 348.67 343.05 350.69 2.96     3.10 57.90   0.63   0.59
+ 2026-11-27 358.54 349.15 343.48 351.90 3.36     3.15 60.20   0.67   0.62
+ 2026-11-30 354.00 349.62 343.83 352.22 3.28     3.18 55.21   0.66   0.65
+ StDev20 Slope20
+    5.93    0.44
+    6.08    0.47
+    6.21    0.56
+    6.57    0.62
+    6.56    0.68
+
+----- Filters -----
+time period  : AAPL 2026-06-01 to 2026-11-30 -> 127 daily rows
+time frame   : AAPL daily 251 rows -> weekly 53 -> monthly 12 
+data source  : last RSI14 of AAPL on Close = 55 | on HLC3 = 57 | on Open = 60 
+weekly AAPL  : last weekly RSI14 = 62  SMA20 = 333.98  SMA50 = 300.07 (only 4 weekly SMA50 values - 53 weeks is just enough)
+monthly AAPL :
+       Date   Open   High    Low  Close
+ 2025-12-31 278.01 288.62 266.95 271.86
+ 2026-01-30 272.26 277.84 243.42 259.48
+ 2026-02-27 260.03 280.91 255.45 264.18
+ 2026-03-31 262.41 266.53 245.51 253.79
+ 2026-04-30 254.08 276.00 245.70 271.35
+ 2026-05-29 278.86 315.00 274.86 312.06
+ 2026-06-30 309.63 317.40 273.75 289.36
+ 2026-07-31 293.44 344.57 289.20 308.91
+ 2026-08-31 309.58 322.37 300.57 316.85
+ 2026-09-30 316.98 345.34 309.90 333.02
+ 2026-10-30 330.00 351.73 325.81 344.63
+ 2026-11-30 342.67 360.83 325.33 354.00
+
+----- Stock screen (latest day) -----
+ Symbol       Date  Close  SMA50 RSI14 MACD_minus_Signal Slope20 Above_SMA50
+   AAPL 2026-11-30 354.00 343.83  55.2             0.105   0.680        TRUE
+   MSFT 2026-11-30 487.20 519.32  38.3            -3.452  -2.506       FALSE
+  GOOGL 2026-11-30 295.16 315.71  51.1             2.255  -0.294       FALSE
+   AMZN 2026-11-30 258.74 255.27  51.5            -0.945  -0.066        TRUE
+   TSLA 2026-11-30 413.73 378.83  60.0             2.444   0.131        TRUE
+ MACD_Bullish RSI_OK Slope_Up Passes
+         TRUE   TRUE     TRUE   TRUE
+        FALSE   TRUE    FALSE  FALSE
+         TRUE   TRUE    FALSE  FALSE
+        FALSE   TRUE    FALSE  FALSE
+         TRUE   TRUE     TRUE   TRUE
+Stocks passing all 4 criteria: AAPL, TSLA 
+
+----- Trading signals -----
+signals per stock and rule:
+       
+        A trend BUY A trend SELL B momentum BUY B momentum SELL
+  AAPL            4            3              9              11
+  AMZN            3            2              7               9
+  GOOGL           3            4              8              10
+  MSFT            2            2              7              13
+  TSLA            2            1             14              15
+
+AAPL signals:
+ Symbol       Date       Rule Signal  Close
+   AAPL 2026-01-27 B momentum    BUY 258.27
+   AAPL 2026-02-17 B momentum   SELL 263.88
+   AAPL 2026-02-23    A trend    BUY 266.18
+   AAPL 2026-02-24 B momentum    BUY 272.14
+   AAPL 2026-03-02 B momentum   SELL 264.72
+   AAPL 2026-03-18    A trend   SELL 249.94
+   AAPL 2026-03-31 B momentum    BUY 253.79
+   AAPL 2026-04-23    A trend    BUY 273.43
+   AAPL 2026-05-08 B momentum   SELL 293.32
+   AAPL 2026-06-02 B momentum   SELL 315.20
+   AAPL 2026-06-03 B momentum   SELL 310.26
+   AAPL 2026-07-02 B momentum    BUY 308.63
+   AAPL 2026-07-07    A trend   SELL 310.66
+   AAPL 2026-07-09    A trend    BUY 316.22
+   AAPL 2026-07-16 B momentum   SELL 333.26
+   AAPL 2026-07-31 B momentum   SELL 308.91
+   AAPL 2026-08-26    A trend   SELL 313.45
+   AAPL 2026-08-26 B momentum    BUY 313.45
+   AAPL 2026-09-15    A trend    BUY 331.34
+   AAPL 2026-09-29 B momentum   SELL 329.40
+   AAPL 2026-10-14 B momentum    BUY 342.96
+   AAPL 2026-10-20 B momentum   SELL 339.50
+   AAPL 2026-10-22 B momentum    BUY 348.22
+   AAPL 2026-10-28 B momentum   SELL 343.83
+   AAPL 2026-11-11 B momentum    BUY 355.63
+   AAPL 2026-11-19 B momentum   SELL 349.21
+   AAPL 2026-11-27 B momentum    BUY 358.54
+
+What the rules would have done (long only, no fees):
+ Symbol BuyHold_pct RuleA_trades RuleA_pct RuleB_trades RuleB_pct
+   AAPL       25.04            4     12.98            9     23.52
+   MSFT        0.09            2    -12.03            7     18.68
+  GOOGL       -6.27            3     -7.08            8    -10.77
+   AMZN       10.63            3     -4.22            7     -3.32
+   TSLA       -3.82            2     -0.85           14    -21.14
+
+Saved charts and CSV files in output/

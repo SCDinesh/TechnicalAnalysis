@@ -1,0 +1,86 @@
+
+========== 1. sma() ==========
+[1] 12.3333 15.6667 17.6667 20.0000 21.6667 23.6667 23.3333
+period = 1 gives the data back: TRUE 
+period > length: Data length should be greater than or equal to the period 
+same as TTR::SMA (NA rows dropped): TRUE 
+
+========== 2. ema() ==========
+[1] 10.0000 11.0000 13.0000 16.5000 17.2500 19.6250 22.3125 23.1562 22.0781
+constant data stays constant: TRUE 
+vs TTR::EMA on 300 random-walk points (TTR seeds with an SMA):
+  difference at point 20: 0.247  at point 300: 1.85e-13 
+
+========== 3. macd() ==========
+$macd_line
+[1] 0.0000 0.8333 1.8056 2.6620 3.3372 3.8394 4.2002
+
+$signal_line
+[1] 0.0000 0.5556 1.3889 2.2377 2.9707 3.5498 3.9834
+
+$histogram
+[1] 0.0000 0.2778 0.4167 0.4244 0.3665 0.2896 0.2168
+
+short >= long: short_period should be smaller than long_period 
+
+========== 4. stdev() ==========
+[1] 4.946629
+R's sd() (divides by n-1): 5.246692 
+stdev * sqrt(n/(n-1))     : 5.246692 
+single value -> 0: 0 
+
+========== 5. linreg() ==========
+$slope
+[1] 2
+
+$intercept
+[1] 8
+
+$predicted_values
+[1] 10 12 14 16 18 20
+
+offset 2 -> uses points 7..8: 14 16  slope: 2 
+noisy data - mine: slope 0.57234 intercept 67.7652 
+             lm(): slope 0.57234 intercept 67.7652 
+length > n: regressionLength cannot be greater than the number of elements in regressionSource 
+offset >= length: regressionOffset must be less than regressionLength 
+
+========== 6. rsi() ==========
+ [1]      NA      NA      NA      NA      NA 50.5263 68.9256 71.8352 78.2108
+[10] 66.8597
+only going up -> RSI 100: 100 
+only going down -> RSI 0: 0 
+flat price -> RSI 50: 50 
+vs TTR::RSI on 300 points: max diff at points 15-30: 1.138  at points 200-300: 1.09e-06 
+
+========== 7. stoch_rsi() ==========
+example from the instructions (10 prices, period 14):
+  warning: stoch_rsi(): not enough data for RSI with this period - result is all NA 
+$k_line
+[1] NA NA NA NA NA NA NA NA
+
+$d_line
+[1] NA NA NA NA NA NA
+
+same data with period 5 (so RSI actually exists):
+$k_line
+[1]     NA     NA     NA     NA     NA 0.4781 0.8114 0.7866
+
+$d_line
+[1]    NA    NA    NA    NA    NA 0.692
+
+
+========== 8. crossover() ==========
+[1] "None" "None" "None" "Up"   "None" "None" "None" "None" "None"
+[1] "None" "None" "None" "Down" "None" "None" "None" "None" "None"
+as TRUE/FALSE: FALSE FALSE FALSE TRUE FALSE FALSE FALSE FALSE FALSE 
+with NA at the start: None None Up 
+different lengths: Both arrays should have the same length 
+
+========== 9. crossunder() ==========
+[1] "None"  "False" "False" "False" "False" "False" "False" "False" "False"
+[1] "None"  "False" "False" "True"  "False" "False" "False" "False" "False"
+touching then going under (5,5 -> 4,5): None False True 
+different lengths: Both arrays should have the same length 
+
+ALL TESTS PASSED
